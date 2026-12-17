@@ -33,9 +33,12 @@ set linebreak " don't split words when wrapping a line
 imap JJ <ESC>
 
 " Functions
-function! s:CheatSheet() " open vim_cheat_sheet as split screen
-    botright 76vsplit ~/Documents/vim_cheat_sheet.txt
-    wincmd p
+let s:vimrc_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h') " gets the directory of the original vimrc (non-symlinked version)
+
+" use the resolved directory to open vim_cheat_sheet from the git repo folder
+function! s:CheatSheet() " Open vim_cheat_sheet as split screen
+  execute 'botright 76vsplit ' . fnameescape(s:vimrc_dir . '/vim_cheat_sheet.txt')
+  wincmd p
 endfunction
 
 command! CheatSheet call s:CheatSheet()
