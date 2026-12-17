@@ -1,0 +1,64 @@
+MOVING AROUND
+$ (goto end of line)
+0 (goto start of line)
+25G / 25gg (goto specific line -- 25)
+:25 + Enter (also goes to line 25)
+^ (goto first non blank character of line)
+w/W (jump to start of next word)
+b/N (jump backwards to start of last word)
+gg (start of document)
+G (end of document)
+fx (goto next occurrence of character x)
+Ctrl-d (scroll down half a page)
+Ctrl-u (scroll up half a page)
+/abcd (match patern 'abcd' move cursor to it. n/N navigate occurances)
+
+DELETING
+dd (delete line)
+dw (delete word)
+x (delete (cut) character)
+
+COPY, PASTE, CUT
+dd (cut line)
+p (paste after cursor)
+yy (copy a line to INTERNAL clipboard)
+"*yy (copy a line to external clipboard)
+"+p (paste from external clipboard)
+
+EDITING (INSERTING)
+A (start inserting at the end of current line)
+I (start inserting at start of current line)
+r (replace single character)
+u (undo)
+Ctrl-r (redo)
+>> / << (indent and de-indent line)
+
+REPLACE ALL IN FILE
+:%s/old/new/g
+
+SPELLING
+:set spell / :set nospell
+z= (bring up suggestions)
+
+NEW TABS and TAB SWITCHING
+:tabe ~/Desktop/hello.txt (open file in new tab)
+gt (goto next tab)
+gT (goto previous tab)
+
+SPLIT SCREEN
+:split or :vsplit <filename>
+Ctrl-ww (switch splitscrenn window)
+Ctrl-w(HJKL) (move current split to left, bot, top, or right)
+Ctrl-w(+-) (increase/decrease HEIGHT) both can be prefixed with number
+Ctrl-w(><) (increase/decrease WIDTH)
+
+MISC
+:set number (shows line numbers)
+:syntax on
+:colorscheme slate  
+
+:wq (write and quit)
+:q (quit)
+:!q (quit and dont save changes)
+
+.vimrc in the root ~ is vims config file
