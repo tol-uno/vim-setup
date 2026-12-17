@@ -1,22 +1,27 @@
-MOVING AROUND
-$ (goto end of line)
-0 (goto start of line)
-25G / 25gg (goto specific line -- 25)
+$ (go to end of line)
+0 (go to start of line)
+25G / 25gg (go to specific line -- 25)
 :25 + Enter (also goes to line 25)
-^ (goto first non blank character of line)
+^ (go to first non blank character of line)
 w/W (jump to start of next word)
-b/N (jump backwards to start of last word)
+b (jump backwards to start of last word)
 gg (start of document)
 G (end of document)
-fx (goto next occurrence of character x)
-Ctrl-d (scroll down half a page)
-Ctrl-u (scroll up half a page)
-/abcd (match patern 'abcd' move cursor to it. n/N navigate occurances)
+fx Fx (go to next/previous occurrence of character "x")
+/abcd (match patern 'abcd' move cursor to it. n/N navigate occurrences)
+[s and ]s go to previous / next misspelled word
+
+Ctrl-d Ctrl-u (scroll down/up half a page)
+Ctrl-f Ctrl-b (scroll forward / backward a full page)
+Ctrl-e Ctrl-y (scroll while keeping cursor in place)
+{ and } jump to next paragraph or code block
 
 DELETING
 dd (delete line)
 dw (delete word)
 x (delete (cut) character)
+Ctrl-w in insert mode deletes previous word
+ciw (deletes word under cursor and go into insert mode)
 
 COPY, PASTE, CUT
 dd (cut line)
@@ -36,14 +41,9 @@ Ctrl-r (redo)
 REPLACE ALL IN FILE
 :%s/old/new/g
 
-SPELLING
-:set spell / :set nospell
-z= (bring up suggestions)
-
 NEW TABS and TAB SWITCHING
 :tabe ~/Desktop/hello.txt (open file in new tab)
-gt (goto next tab)
-gT (goto previous tab)
+gt and gT (goto next/previous tab)
 
 SPLIT SCREEN
 :split or :vsplit <filename>
@@ -52,11 +52,13 @@ Ctrl-w(HJKL) (move current split to left, bot, top, or right)
 Ctrl-w(+-) (increase/decrease HEIGHT) both can be prefixed with number
 Ctrl-w(><) (increase/decrease WIDTH)
 
-MISC
-:set number (shows line numbers)
-:syntax on
-:colorscheme slate  
+SPELLING
+:set spell / :set nospell
+z= (bring up suggestions)
 
+type J twice to exit insert mode (custom mapping)
+
+:syntax on
 :wq (write and quit)
 :q (quit)
 :!q (quit and dont save changes)
